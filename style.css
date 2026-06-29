@@ -1,0 +1,271 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #fef9ef;
+  min-height: 100vh;
+  padding: 36px 16px;
+}
+
+.app {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.header {
+  margin-bottom: 24px;
+}
+.header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+.header h1 span {
+  color: #f59e0b;
+}
+.header p {
+  color: #9a8f7e;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* ── Stats ── */
+.stats {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.stat {
+  flex: 1;
+  background: #fff;
+  border: 2px solid #f0e8d8;
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.stat .num {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+.stat .num.green {
+  color: #22c55e;
+}
+.stat .lbl {
+  font-size: 11px;
+  color: #9a8f7e;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-top: 2px;
+}
+
+/* ── Input Row ── */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.input-row input {
+  flex: 1;
+  background: #fff;
+  border: 2px solid #f0e8d8;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-family: 'Nunito', sans-serif;
+  color: #1a1a1a;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.input-row input:focus {
+  border-color: #f59e0b;
+}
+.input-row input::placeholder {
+  color: #c4b9a8;
+}
+.btn-add {
+  background: #f59e0b;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 22px;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-add:hover {
+  background: #d97706;
+}
+
+/* ── Filter Tabs ── */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.filter-btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 2px solid #f0e8d8;
+  background: #fff;
+  color: #9a8f7e;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn.active {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #fff;
+}
+
+/* ── Task List ── */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty {
+  text-align: center;
+  color: #c4b9a8;
+  font-size: 15px;
+  padding: 48px 0;
+}
+.empty .emoji {
+  font-size: 36px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* ── Task Card ── */
+.task-card {
+  background: #fff;
+  border: 2px solid #f0e8d8;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+}
+.task-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  border-color: #f59e0b;
+}
+.task-card.completed {
+  background: #fdfaf4;
+  border-color: #f0e8d8;
+}
+
+/* left color strip */
+.task-card::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 36px;
+  border-radius: 4px;
+  background: #f59e0b;
+  flex-shrink: 0;
+}
+.task-card.completed::before {
+  background: #22c55e;
+}
+
+/* ── Checkbox ── */
+.checkbox {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #d6cbbc;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  font-size: 13px;
+  color: #fff;
+  font-weight: 700;
+}
+.checkbox.checked {
+  background: #22c55e;
+  border-color: #22c55e;
+}
+
+/* ── Task Text ── */
+.task-text {
+  flex: 1;
+  min-width: 0;
+}
+.task-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  word-break: break-word;
+}
+.task-name.done {
+  text-decoration: line-through;
+  color: #c4b9a8;
+  font-weight: 400;
+}
+
+/* Edit input */
+.task-edit-input {
+  width: 100%;
+  background: #fef9ef;
+  border: 2px solid #f59e0b;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Nunito', sans-serif;
+  color: #1a1a1a;
+  outline: none;
+}
+
+/* ── Action Buttons ── */
+.task-actions {
+  display: flex;
+  gap: 6px;
+}
+.icon-btn {
+  background: #fef9ef;
+  border: 2px solid #f0e8d8;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 5px 8px;
+  transition: all 0.2s;
+  line-height: 1;
+}
+.icon-btn:hover {
+  border-color: #f59e0b;
+  background: #fef3c7;
+}
+.icon-btn.save {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+.icon-btn.save:hover {
+  background: #22c55e;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .header h1 { font-size: 26px; }
+  .stat .num  { font-size: 22px; }
+  .btn-add    { padding: 12px 16px; }
+}
